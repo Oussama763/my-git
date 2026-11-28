@@ -2,6 +2,8 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <utility>
+#include "repository.hpp"
 
 
 class GitObject 
@@ -25,6 +27,8 @@ public:
     std::string_view fmt() const override { return "blob"; }
 
 };
+
+std::pair<std::string, std::string> object_hash(const GitObject& obj);
 /*
 class GitTree : public GitObject
 {
